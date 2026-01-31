@@ -4,6 +4,7 @@ To test and understand the MongoBleed vulnerability (CVE-2025-14847), a minimal 
 
 1. Clone this repo and build the environment
 ```bash
+git clone git@github.com:0xPThree/mongobleed-test-environment.git
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
@@ -32,3 +33,4 @@ _Image 02: Raw memory output, grepping for "pass"._
 
 ![mongobleed-03](./images/mongobleed-03.png)
 _Image 03: Parsed memory output._
+
