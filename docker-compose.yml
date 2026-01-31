@@ -1,0 +1,30 @@
+services:
+  web:
+    container_name: web_poc
+    build: ./web
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGO_URI=mongodb://appuser:AppPassword456!@mongo:27017/secretdb?authSource=admin
+      - JWT_SECRET=supersecret
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:8.2.2
+    container_name: mongodb
+    privileged: true
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: SuperSecret123!
+      MONGO_INITDB_DATABASE: secretdb
+    volumes:
+      - ./db/init/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+      - mongodb_data:/data/db
+    command: ["mongod", "--networkMessageCompressors", "zlib", "--bind_ip_all"]
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:

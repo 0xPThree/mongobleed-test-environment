@@ -1,0 +1,11 @@
+# ===== HOW TO ======
+# python3 -m venv venv
+# source venv/bin/activate
+# pip install -r requirements.txt
+# docker compose up --build
+# locust -f traffic-sim.py --host http://127.0.0.1:3000 --users 20 --spawn-rate 2 --headless --run-time 5m
+# python3 mongobleed.py --host 127.0.0.1 --port 27017 --max-offset 15000 --loop
+
+locust==3.19.0
+requests==2.32.0
+python-dotenv==1.1.1
